@@ -1,0 +1,853 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500&family=Share+Tech+Mono&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ac:#e8ff00;--ac2:#b8cc00;--red:#ff3333;--dim:#ffffff18;--dim2:#ffffff08;
+  --gray:#7a8090;--gray2:#4a5060;
+  --f1:'Barlow Condensed',sans-serif;--f2:'Barlow',sans-serif;--f3:'Share Tech Mono',monospace;
+}
+body{background:#060608;color:#fff;font-family:var(--f2);overflow-x:hidden;font-size:15px}
+a{color:inherit;text-decoration:none}
+
+/* VIDEO BACKGROUND */
+.video-bg{position:absolute;inset:0;overflow:hidden;z-index:0}
+.video-bg video{position:absolute;top:50%;left:50%;min-width:100%;min-height:100%;width:auto;height:auto;transform:translate(-50%,-50%);object-fit:cover;filter:blur(2px) brightness(0.7)}
+.video-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,8,0.75) 0%,rgba(6,6,8,0.85) 50%,rgba(6,6,8,0.95) 100%)}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 5rem;overflow:hidden}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,8,0.3) 0%,rgba(6,6,8,0.55) 50%,rgba(6,6,8,0.97) 100%)}
+.hero-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(232,255,0,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(232,255,0,0.03) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:2;padding:0 3rem;max-width:1200px;margin:0 auto;width:100%}
+.hero-tag{font-family:var(--f3);font-size:0.7rem;color:var(--ac);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
+.hero-tag::before{content:'';width:32px;height:1px;background:var(--ac)}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--ac);animation:pulse-anim 1.5s ease-in-out infinite;display:inline-block;margin-right:6px}
+@keyframes pulse-anim{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+.hero-h1{font-family:var(--f1);font-size:clamp(3.5rem,9vw,8.5rem);font-weight:900;line-height:0.92;letter-spacing:-0.01em;text-transform:uppercase;margin-bottom:2rem}
+.hero-h1 .line2{color:var(--ac);display:block;font-style:italic}
+.hero-h1 .line3{display:block;font-size:0.6em;font-weight:400;color:rgba(255,255,255,0.55);letter-spacing:0.05em;text-transform:none;font-style:normal;font-family:var(--f2);margin-top:0.5rem}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.hero-desc{max-width:420px;color:rgba(255,255,255,0.6);font-size:1rem;line-height:1.65;font-weight:300}
+.hero-actions{display:flex;flex-direction:column;gap:0.75rem;align-items:flex-end}
+.btn-hero{font-family:var(--f1);font-size:1.05rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:1rem 2.5rem;border-radius:3px;display:inline-block;transition:all 0.2s;white-space:nowrap;cursor:pointer;border:none}
+.btn-hero-primary{background:var(--ac);color:#060608}
+.btn-hero-primary:hover{background:#fff;transform:translateY(-1px)}
+.btn-hero-ghost{background:transparent;border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.75)}
+.btn-hero-ghost:hover{border-color:var(--ac);color:var(--ac)}
+.hero-stats{display:flex;gap:3rem;margin-top:3rem;padding-top:2.5rem;border-top:1px solid var(--dim)}
+.hstat label{font-family:var(--f3);font-size:0.65rem;color:var(--gray);letter-spacing:0.12em;text-transform:uppercase;display:block;margin-bottom:0.3rem}
+.hstat strong{font-family:var(--f1);font-size:2.4rem;font-weight:900;color:#fff;line-height:1}
+.hstat span{font-size:0.8rem;color:var(--gray);display:block;margin-top:0.15rem}
+
+/* TICKER */
+.ticker-wrap{background:#0d0d10;border-top:1px solid var(--dim);border-bottom:1px solid var(--dim);padding:0.85rem 0;overflow:hidden}
+.ticker-inner{display:flex;animation:roll 30s linear infinite;white-space:nowrap;gap:0}
+.tick-item{font-family:var(--f3);font-size:0.68rem;color:var(--gray);letter-spacing:0.12em;text-transform:uppercase;padding:0 2.5rem;display:flex;align-items:center;gap:0.6rem;border-right:1px solid var(--dim)}
+.tick-item .sep{color:var(--ac);font-size:0.9rem}
+@keyframes roll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTION BASE */
+.wrap{max-width:1200px;margin:0 auto;padding:0 3rem}
+section{padding:7rem 0;position:relative}
+.sec-tag{font-family:var(--f3);font-size:0.68rem;color:var(--ac);letter-spacing:0.18em;text-transform:uppercase;display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem}
+.sec-tag::before{content:'';width:20px;height:1px;background:var(--ac)}
+.sec-h2{font-family:var(--f1);font-size:clamp(2.2rem,5vw,4rem);font-weight:800;line-height:1.0;letter-spacing:-0.01em;text-transform:uppercase;margin-bottom:0}
+.sec-h2 em{font-style:italic;color:var(--ac)}
+
+/* ABOUT */
+#about{background:#060608}
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:4rem}
+.about-body p{color:var(--gray);font-size:1rem;line-height:1.75;font-weight:300;margin-bottom:1.25rem}
+.about-quote{border-left:3px solid var(--ac);padding:1.25rem 1.5rem;margin:2rem 0;background:rgba(232,255,0,0.04)}
+.about-quote p{font-family:var(--f1);font-size:1.35rem;font-weight:700;color:#fff;line-height:1.3;text-transform:uppercase;margin:0}
+.about-pills{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:2rem}
+.pill{font-family:var(--f3);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 0.85rem;border:1px solid var(--dim2);color:var(--gray);border-radius:2px}
+.about-cards{display:flex;flex-direction:column;gap:1px;background:var(--dim)}
+.acard{background:#060608;padding:2rem;transition:background 0.2s}
+.acard:hover{background:#0e0e12}
+.acard-num{font-family:var(--f1);font-size:3.5rem;font-weight:900;color:var(--ac);line-height:1}
+.acard-label{font-family:var(--f3);font-size:0.65rem;color:var(--gray);letter-spacing:0.12em;text-transform:uppercase;margin-top:0.25rem}
+.acard-desc{font-size:0.85rem;color:var(--gray);margin-top:0.75rem;font-weight:300;line-height:1.5}
+
+/* SERVICES */
+#services{background:#08080b}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--dim);margin-top:4rem;border:1px solid var(--dim)}
+.svc-card{background:#08080b;padding:2.5rem;position:relative;overflow:hidden;transition:background 0.3s}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform 0.35s ease}
+.svc-card:hover{background:#0e0e14}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-num{font-family:var(--f1);font-size:4rem;font-weight:900;color:rgba(232,255,0,0.06);position:absolute;top:1rem;right:1.5rem;line-height:1}
+.svc-icon-wrap{width:40px;height:40px;border:1px solid rgba(232,255,0,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;border-radius:3px}
+.svc-icon-wrap svg{width:18px;height:18px;stroke:var(--ac);fill:none;stroke-width:1.5}
+.svc-problem{font-family:var(--f3);font-size:0.65rem;color:var(--red);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.6rem;opacity:0.9}
+.svc-card h3{font-family:var(--f1);font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;margin-bottom:0.75rem}
+.svc-card p{font-size:0.88rem;color:var(--gray);line-height:1.65;font-weight:300}
+.svc-outcome{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--dim);font-family:var(--f3);font-size:0.68rem;color:var(--ac);letter-spacing:0.06em}
+
+/* RTP SYSTEM - NEW */
+#system{background:#060608;overflow:hidden}
+.sys-inner{position:relative;z-index:2}
+.sys-intro{margin-top:3rem;max-width:640px}
+.sys-intro p{color:var(--gray);font-size:1rem;line-height:1.75;font-weight:300}
+.sys-domains{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--dim);margin-top:4rem;border:1px solid var(--dim)}
+.domain-card{background:#060608;padding:2.5rem;min-height:320px;display:flex;flex-direction:column;transition:background 0.3s}
+.domain-card:hover{background:#0d0d12}
+.domain-header{margin-bottom:2rem}
+.domain-category{font-family:var(--f1);font-size:1.8rem;font-weight:900;text-transform:uppercase;color:var(--ac);line-height:1;margin-bottom:0.75rem}
+.domain-question{font-family:var(--f1);font-size:1.1rem;font-weight:600;color:#fff;line-height:1.25;margin-bottom:1.5rem}
+.domain-metrics{display:flex;flex-direction:column;gap:1.25rem;flex:1}
+.metric-item{display:flex;flex-direction:column;gap:0.35rem}
+.metric-item strong{font-family:var(--f1);font-size:0.9rem;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:0.02em}
+.metric-item span{font-family:var(--f3);font-size:0.65rem;color:var(--ac);letter-spacing:0.08em}
+.metric-item p{font-size:0.8rem;color:var(--gray);font-weight:300;line-height:1.5}
+.final-gate{background:rgba(232,255,0,0.05);border:2px solid rgba(232,255,0,0.25);padding:2.5rem;margin-top:3rem;border-radius:4px;text-align:center}
+.final-gate h3{font-family:var(--f1);font-size:2rem;font-weight:900;text-transform:uppercase;color:var(--ac);margin-bottom:0.75rem}
+.final-gate p{font-size:1rem;color:rgba(255,255,255,0.75);font-weight:300}
+.final-gate .clearance{font-family:var(--f3);font-size:0.72rem;color:var(--ac);letter-spacing:0.12em;text-transform:uppercase;margin-top:0.5rem}
+
+/* DASHBOARD */
+#dashboard{background:#08080b}
+.dash-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;margin-top:4rem}
+.dash-panel{background:#0e0e14;border:1px solid var(--dim);border-radius:4px;overflow:hidden}
+.dash-topbar{background:#131319;padding:0.85rem 1.5rem;display:flex;align-items:center;gap:0.6rem;border-bottom:1px solid var(--dim)}
+.dtb-dot{width:9px;height:9px;border-radius:50%}
+.dtb-label{font-family:var(--f3);font-size:0.65rem;color:var(--gray);margin-left:8px;letter-spacing:0.1em}
+.dash-body{padding:1.75rem}
+.dash-name{font-family:var(--f1);font-size:1.25rem;font-weight:700;text-transform:uppercase}
+.dash-sub{font-family:var(--f3);font-size:0.65rem;color:var(--ac);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.75rem;margin-top:0.25rem}
+.bar-row{margin-bottom:1rem}
+.bar-meta{display:flex;justify-content:space-between;font-family:var(--f3);font-size:0.65rem;color:var(--gray);margin-bottom:0.35rem;letter-spacing:0.05em}
+.bar-bg{background:rgba(255,255,255,0.05);border-radius:2px;height:5px;position:relative}
+.bar-fill{height:100%;border-radius:2px}
+.bar-threshold{position:absolute;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,0.25)}
+.bar-threshold::after{content:'90%';position:absolute;top:-14px;left:3px;font-family:var(--f3);font-size:0.55rem;color:rgba(255,255,255,0.3)}
+.bgreen{background:var(--ac)}
+.bamber{background:#f0a500}
+.bred{background:var(--red)}
+.status-strip{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--dim);display:flex;align-items:center;justify-content:space-between}
+.status-badge{font-family:var(--f3);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 1rem;border-radius:2px}
+.sb-red{background:rgba(255,51,51,0.12);color:var(--red);border:1px solid rgba(255,51,51,0.25)}
+.sb-green{background:rgba(232,255,0,0.1);color:var(--ac);border:1px solid rgba(232,255,0,0.25)}
+.sb-amber{background:rgba(240,165,0,0.1);color:#f0a500;border:1px solid rgba(240,165,0,0.25)}
+.dash-next{font-family:var(--f3);font-size:0.62rem;color:var(--gray);line-height:1.6}
+.dash-side-panels{display:flex;flex-direction:column;gap:1rem}
+.side-panel{background:#0e0e14;border:1px solid var(--dim);border-radius:4px;overflow:hidden}
+.sp-head{background:#131319;padding:0.75rem 1.25rem;border-bottom:1px solid var(--dim);font-family:var(--f3);font-size:0.65rem;color:var(--gray);letter-spacing:0.1em;text-transform:uppercase}
+.sp-body{padding:1rem 1.25rem}
+.sp-row{display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0;border-bottom:1px solid var(--dim)}
+.sp-row:last-child{border-bottom:none}
+.sp-key{font-family:var(--f3);font-size:0.65rem;color:var(--gray);letter-spacing:0.06em}
+.sp-val{font-family:var(--f3);font-size:0.72rem;font-weight:500}
+.vg{color:var(--ac)}.va{color:#f0a500}.vr{color:var(--red)}
+
+/* CASE STUDY */
+#cases{background:#060608;overflow:hidden}
+#caseCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:0.2}
+.case-inner{position:relative;z-index:2}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:4rem}
+.case-card{background:#0d0d12;border:1px solid var(--dim);border-radius:4px;overflow:hidden}
+.cc-header{padding:1.5rem 2rem;border-bottom:1px solid var(--dim);display:flex;justify-content:space-between;align-items:flex-start}
+.cc-title{font-family:var(--f1);font-size:1rem;font-weight:700;text-transform:uppercase}
+.cc-sub{font-family:var(--f3);font-size:0.62rem;color:var(--gray);margin-top:0.25rem;letter-spacing:0.06em}
+.cc-body{padding:2rem}
+.cc-phase-label{font-family:var(--f3);font-size:0.62rem;color:var(--gray2);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:0.75rem}
+.cc-phase-label::after{content:'';flex:1;height:1px;background:var(--dim)}
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.75rem}
+.dg-cell{background:#131319;padding:1rem;border-radius:3px}
+.dg-cell label{font-family:var(--f3);font-size:0.58rem;color:var(--gray2);letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:0.3rem}
+.dg-cell span{font-family:var(--f1);font-size:1.6rem;font-weight:900}
+.dg-before span{color:var(--red)}
+.dg-after span{color:var(--ac)}
+.cc-decision{background:rgba(232,255,0,0.04);border:1px solid rgba(232,255,0,0.15);padding:1.25rem;border-radius:3px}
+.cc-decision h5{font-family:var(--f3);font-size:0.62rem;color:var(--ac);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.5rem}
+.cc-decision p{font-size:0.83rem;color:var(--gray);line-height:1.55;font-weight:300}
+
+/* RESULTS */
+#results{background:#08080b}
+.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--dim);margin-top:4rem;border:1px solid var(--dim)}
+.rblock{background:#08080b;padding:3rem 2rem;text-align:center}
+.rblock .rnum{font-family:var(--f1);font-size:4.5rem;font-weight:900;color:var(--ac);line-height:1;margin-bottom:0.5rem}
+.rblock .rlabel{font-size:0.85rem;color:var(--gray);font-weight:300;line-height:1.4}
+.results-quote{margin-top:5rem;text-align:center;padding:0 3rem}
+.results-quote blockquote{font-family:var(--f1);font-size:clamp(1.5rem,3.5vw,2.8rem);font-weight:800;text-transform:uppercase;line-height:1.1;color:rgba(255,255,255,0.85)}
+.results-quote blockquote em{font-style:italic;color:var(--ac)}
+
+/* CONTACT - BOOKING SECTION */
+#contact{background:#060608;overflow:hidden}
+#ctaCanvas{position:absolute;inset:0;width:100%;height:100%}
+.cta-inner{position:relative;z-index:2;padding:8rem 3rem}
+.cta-split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1200px;margin:0 auto;align-items:start}
+.cta-left .sec-tag{justify-content:flex-start}
+.cta-h{font-family:var(--f1);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;line-height:1;text-transform:uppercase;margin:1rem 0 1.5rem}
+.cta-h em{font-style:italic;color:var(--ac)}
+.cta-sub{color:var(--gray);font-size:1rem;font-weight:300;line-height:1.65;margin-bottom:2.5rem}
+.calendly-embed{background:#0e0e14;border:1px solid var(--dim);border-radius:4px;overflow:hidden;height:700px}
+.reach-out{margin-top:3rem;padding-top:2.5rem;border-top:1px solid var(--dim)}
+.reach-h{font-family:var(--f1);font-size:1.5rem;font-weight:700;text-transform:uppercase;margin-bottom:0.5rem}
+.reach-sub{font-family:var(--f3);font-size:0.68rem;color:var(--gray);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.75rem}
+.reach-links{display:flex;flex-direction:column;gap:0.85rem}
+.reach-link{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:#0e0e14;border:1px solid var(--dim);border-radius:3px;transition:all 0.2s;font-family:var(--f2);font-size:0.9rem}
+.reach-link:hover{background:#131319;border-color:var(--ac)}
+.reach-icon{width:36px;height:36px;border-radius:50%;background:rgba(232,255,0,0.08);border:1px solid rgba(232,255,0,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.reach-icon svg{width:18px;height:18px;stroke:var(--ac);fill:none;stroke-width:1.8}
+.reach-label{flex:1}
+.reach-label strong{display:block;font-weight:500;color:#fff;margin-bottom:0.15rem}
+.reach-label span{font-size:0.8rem;color:var(--gray)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(6,6,8,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--dim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 3rem;display:flex;align-items:center;justify-content:space-between;height:62px}
+.nav-logo{font-family:var(--f1);font-size:1.1rem;font-weight:900;text-transform:uppercase;letter-spacing:0.08em}
+.nav-logo span{color:var(--ac)}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{font-family:var(--f3);font-size:0.65rem;color:var(--gray);letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--ac)}
+.nav-cta{background:var(--ac);color:#060608;font-family:var(--f1);font-size:0.85rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.5rem 1.5rem;border-radius:2px;transition:opacity 0.2s;cursor:pointer}
+.nav-cta:hover{opacity:0.85}
+
+/* FOOTER */
+footer{background:#030304;border-top:1px solid var(--dim);padding:2rem 3rem}
+.ft-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.ft-logo{font-family:var(--f1);font-size:1.1rem;font-weight:900;text-transform:uppercase;letter-spacing:0.08em}
+.ft-logo span{color:var(--ac)}
+.ft-copy{font-family:var(--f3);font-size:0.62rem;color:var(--gray2);letter-spacing:0.08em}
+
+@media(max-width:768px){
+.about-layout,.dash-layout,.case-grid,.cta-split{grid-template-columns:1fr}
+.results-grid{grid-template-columns:1fr 1fr}
+.svc-grid,.sys-domains{grid-template-columns:1fr}
+.nav-links{display:none}
+.hero-content,.wrap{padding-left:1.5rem;padding-right:1.5rem}
+.calendly-embed{height:600px}
+}
+</style>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">RTP<span>.</span>Performance</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#system">System</a>
+      <a href="#cases">Cases</a>
+      <a href="#contact" class="nav-cta">Book Now</a>
+    </div>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="video-bg">
+    <video autoplay muted loop playsinline id="heroVideo">
+      <source src="https://cdn.coverr.co/videos/coverr-basketball-court-from-above-8099/1080p.mp4" type="video/mp4">
+    </video>
+  </div>
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-tag"><span class="pulse-dot"></span>Return-to-Play Consultant · Sports Performance</div>
+    <h1 class="hero-h1">
+      Athletes Return<br>
+      <em>When Data</em><br>
+      <span class="line3">says they're ready — not when time passes</span>
+    </h1>
+    <div class="hero-row">
+      <p class="hero-desc">Evidence-based RTP decisions. Objective performance testing. Injury risk screening. Built for athletes and the coaches who manage them.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-hero btn-hero-primary">Book Your Assessment</a>
+        <a href="#system" class="btn-hero btn-hero-ghost">See the RTP System</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><label>Athletes Assessed</label><strong>100+</strong><span>Across multiple sports</span></div>
+      <div class="hstat"><label>RTP Decisions</label><strong>80+</strong><span>Criteria-based clearance</span></div>
+      <div class="hstat"><label>Time-Based Calls</label><strong>Zero</strong><span>Data only</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker">
+    <div class="tick-item"><span class="sep">▶</span>100+ Athletes Tested</div>
+    <div class="tick-item"><span class="sep">▶</span>Criteria-Based RTP Decisions</div>
+    <div class="tick-item"><span class="sep">▶</span>LSI Benchmarking</div>
+    <div class="tick-item"><span class="sep">▶</span>Limb Symmetry Index</div>
+    <div class="tick-item"><span class="sep">▶</span>CMJ &amp; Power Testing</div>
+    <div class="tick-item"><span class="sep">▶</span>ROM Assessment</div>
+    <div class="tick-item"><span class="sep">▶</span>Injury Risk Screening</div>
+    <div class="tick-item"><span class="sep">▶</span>Club Collaboration</div>
+    <div class="tick-item"><span class="sep">▶</span>Force-Velocity Profiling</div>
+    <div class="tick-item"><span class="sep">▶</span>100+ Athletes Tested</div>
+    <div class="tick-item"><span class="sep">▶</span>Criteria-Based RTP Decisions</div>
+    <div class="tick-item"><span class="sep">▶</span>LSI Benchmarking</div>
+    <div class="tick-item"><span class="sep">▶</span>Limb Symmetry Index</div>
+    <div class="tick-item"><span class="sep">▶</span>CMJ &amp; Power Testing</div>
+    <div class="tick-item"><span class="sep">▶</span>ROM Assessment</div>
+    <div class="tick-item"><span class="sep">▶</span>Injury Risk Screening</div>
+    <div class="tick-item"><span class="sep">▶</span>Club Collaboration</div>
+    <div class="tick-item"><span class="sep">▶</span>Force-Velocity Profiling</div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-tag">About</div>
+    <h2 class="sec-h2">Testing Is The Tool.<br><em>Decision Is</em> The Service.</h2>
+    <div class="about-layout">
+      <div class="about-body">
+        <p>Most athletes return to sport on a calendar. Six weeks. Eight weeks. Twelve weeks. That model doesn't use data — it uses hope.</p>
+        <p>My work replaces hope with criteria. Every clearance recommendation is built from objective metrics: limb symmetry indices, range of motion, strength deficits, power output. These numbers either clear an athlete or they don't.</p>
+        <p>I work directly with athletes and alongside coaches and club staff — providing the testing infrastructure and decision-making framework that most setups don't have in place.</p>
+        <div class="about-quote">
+          <p>"An athlete doesn't return to play because eight weeks have passed. They return because their data says they're ready."</p>
+        </div>
+        <div class="about-pills">
+          <div class="pill">Evidence-Based</div>
+          <div class="pill">Criteria-Led</div>
+          <div class="pill">LSI Benchmarking</div>
+          <div class="pill">Objective Testing</div>
+          <div class="pill">Force-Velocity Profiling</div>
+          <div class="pill">Risk Screening</div>
+        </div>
+      </div>
+      <div class="about-cards">
+        <div class="acard">
+          <div class="acard-num">90%</div>
+          <div class="acard-label">LSI Clearance Threshold</div>
+          <div class="acard-desc">Minimum limb symmetry required before any RTP clearance is issued. No exceptions, no shortcuts.</div>
+        </div>
+        <div class="acard">
+          <div class="acard-num">0</div>
+          <div class="acard-label">Time-Based Decisions Made</div>
+          <div class="acard-desc">Duration since injury is never used as a clearance criterion. Only objective data qualifies an athlete.</div>
+        </div>
+        <div class="acard">
+          <div class="acard-num">4</div>
+          <div class="acard-label">Core Testing Domains</div>
+          <div class="acard-desc">ROM, Strength, Power, and Symmetry — all domains assessed in every single evaluation protocol.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="https://cdn.coverr.co/videos/coverr-basketball-players-training-9450/1080p.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="wrap">
+    <div class="sec-tag">Services</div>
+    <h2 class="sec-h2">What I<br><em>Deliver</em></h2>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-num">01</div>
+        <div class="svc-icon-wrap"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+        <div class="svc-problem">The Problem</div>
+        <h3>RTP Testing &amp; Decision Support</h3>
+        <p>Athletes are cleared based on time or clinical feeling — not data. Coaches lack the framework for objective calls. Athletes pay the price with re-injury.</p>
+        <div class="svc-outcome">→ Criteria-based clearance report: LSI, ROM &amp; strength benchmarks verified against published thresholds</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">02</div>
+        <div class="svc-icon-wrap"><svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
+        <div class="svc-problem">The Problem</div>
+        <h3>Performance Testing &amp; Profiling</h3>
+        <p>Training decisions are made without baseline data. Coaches prescribe loading without knowing an athlete's actual force-velocity profile or strength ratios.</p>
+        <div class="svc-outcome">→ Full profile: CMJ, SJ, power output, bilateral &amp; unilateral symmetry, force-velocity curve</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">03</div>
+        <div class="svc-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+        <div class="svc-problem">The Problem</div>
+        <h3>Injury Risk Screening</h3>
+        <p>Most squads carry hidden deficits that only surface as injuries. Without screening, there's no prevention — only reaction after damage is done.</p>
+        <div class="svc-outcome">→ Asymmetry identification, deficit flagging, individualized risk report per athlete</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">04</div>
+        <div class="svc-icon-wrap"><svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+        <div class="svc-problem">The Problem</div>
+        <h3>Coach &amp; Club Collaboration</h3>
+        <p>Clubs want data-informed decisions but lack in-house capacity to build testing systems or interpret results properly for real-world decisions.</p>
+        <div class="svc-outcome">→ Embedded freelance support: protocol design, squad profiling &amp; RTP consultation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="system">
+  <div class="video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="https://cdn.coverr.co/videos/coverr-footballer-practicing-drills-8127/1080p.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="wrap sys-inner">
+    <div class="sec-tag">The RTP System</div>
+    <h2 class="sec-h2">Three Domains.<br><em>One Gate.</em></h2>
+    <div class="sys-intro">
+      <p>Every clearance decision is built from three core domains. Each domain contains multiple criteria. All must be met before an athlete is cleared. No time-based guessing. No subjective interpretation. Just data.</p>
+    </div>
+    <div class="sys-domains">
+      <div class="domain-card">
+        <div class="domain-header">
+          <div class="domain-category">Mechanical</div>
+          <div class="domain-question">Can the athlete produce and absorb force?</div>
+        </div>
+        <div class="domain-metrics">
+          <div class="metric-item">
+            <strong>Strength &amp; Power</strong>
+            <span>Threshold: ≥90%</span>
+            <p>Output and symmetry between limbs assessed across bilateral and unilateral tests.</p>
+          </div>
+          <div class="metric-item">
+            <strong>Deceleration Capacity</strong>
+            <span>Threshold: No major deficit</span>
+            <p>Ability to control and absorb load during eccentric phases and landing mechanics.</p>
+          </div>
+        </div>
+      </div>
+      <div class="domain-card">
+        <div class="domain-header">
+          <div class="domain-category">Neuromuscular</div>
+          <div class="domain-question">Can the athlete control movement efficiently?</div>
+        </div>
+        <div class="domain-metrics">
+          <div class="metric-item">
+            <strong>Movement Quality</strong>
+            <span>Threshold: No visible compensations</span>
+            <p>Knee control, alignment, and stability during dynamic tasks without deviation patterns.</p>
+          </div>
+          <div class="metric-item">
+            <strong>Reactive Strength</strong>
+            <span>Threshold: Within normal range</span>
+            <p>Speed of force production assessed through plyometric testing and reactive strength index.</p>
+          </div>
+        </div>
+      </div>
+      <div class="domain-card">
+        <div class="domain-header">
+          <div class="domain-category">Readiness</div>
+          <div class="domain-question">Is the athlete ready under real conditions?</div>
+        </div>
+        <div class="domain-metrics">
+          <div class="metric-item">
+            <strong>Fatigue Response</strong>
+            <span>Threshold: No drop in output</span>
+            <p>Maintains performance quality and symmetry under repeated load and volume exposure.</p>
+          </div>
+          <div class="metric-item">
+            <strong>Confidence &amp; Readiness</strong>
+            <span>Threshold: Full confidence</span>
+            <p>Athlete reports psychological trust in movement patterns and return to sport readiness.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="final-gate">
+      <h3>RTP Decision</h3>
+      <p>All domains combined into final clearance determination</p>
+      <div class="clearance">Clearance: All criteria met across all domains</div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard" style="background:#08080b">
+  <div class="wrap">
+    <div class="sec-tag">Live Data Output</div>
+    <h2 class="sec-h2">Athlete<br><em>Dashboard</em></h2>
+    <p style="color:var(--gray);font-weight:300;margin-top:1rem;max-width:480px;font-size:0.95rem">Every athlete gets a structured profile. Numbers replace opinions. Here's what a post-testing output looks like in practice.</p>
+    <div class="dash-layout">
+      <div class="dash-panel">
+        <div class="dash-topbar">
+          <div class="dtb-dot" style="background:#ff5f57"></div>
+          <div class="dtb-dot" style="background:#febc2e;margin-left:3px"></div>
+          <div class="dtb-dot" style="background:#28c840;margin-left:3px"></div>
+          <span class="dtb-label">athlete_07_rtp_evaluation.dashboard</span>
+        </div>
+        <div class="dash-body">
+          <div class="dash-name">Athlete #07 — ACL Reconstruction</div>
+          <div class="dash-sub">Football · 9 months post-op · Evaluation Week 3</div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Single-Leg CMJ (LSI)</span><span style="color:#f0a500">81%</span></div>
+            <div class="bar-bg"><div class="bar-fill bamber" style="width:81%"></div><div class="bar-threshold" style="left:90%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Quadriceps Strength (LSI)</span><span style="color:var(--red)">74%</span></div>
+            <div class="bar-bg"><div class="bar-fill bred" style="width:74%"></div><div class="bar-threshold" style="left:90%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Hamstring Strength (LSI)</span><span style="color:#f0a500">87%</span></div>
+            <div class="bar-bg"><div class="bar-fill bamber" style="width:87%"></div><div class="bar-threshold" style="left:90%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Total ROM (ER+IR)</span><span style="color:var(--ac)">96%</span></div>
+            <div class="bar-bg"><div class="bar-fill bgreen" style="width:96%"></div><div class="bar-threshold" style="left:90%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Bilateral CMJ Output</span><span style="color:var(--ac)">91%</span></div>
+            <div class="bar-bg"><div class="bar-fill bgreen" style="width:91%"></div><div class="bar-threshold" style="left:90%"></div></div>
+          </div>
+          <div class="status-strip">
+            <span class="status-badge sb-red">Not Cleared — 2 Deficits Remain</span>
+            <div class="dash-next">→ Quad: 74% → 90%<br>→ SL-CMJ: needs +9%</div>
+          </div>
+        </div>
+      </div>
+      <div class="dash-side-panels">
+        <div class="side-panel">
+          <div class="sp-head">ROM Assessment</div>
+          <div class="sp-body">
+            <div class="sp-row"><span class="sp-key">IR Left</span><span class="sp-val vg">38°</span></div>
+            <div class="sp-row"><span class="sp-key">IR Right</span><span class="sp-val vg">36°</span></div>
+            <div class="sp-row"><span class="sp-key">ER Left</span><span class="sp-val vg">52°</span></div>
+            <div class="sp-row"><span class="sp-key">ER Right</span><span class="sp-val va">48°</span></div>
+            <div class="sp-row"><span class="sp-key">TROM Deficit</span><span class="sp-val vg">4°</span></div>
+          </div>
+        </div>
+        <div class="side-panel">
+          <div class="sp-head">Power Output</div>
+          <div class="sp-body">
+            <div class="sp-row"><span class="sp-key">CMJ Height</span><span class="sp-val vg">38.4 cm</span></div>
+            <div class="sp-row"><span class="sp-key">SL-CMJ Left</span><span class="sp-val vg">22.1 cm</span></div>
+            <div class="sp-row"><span class="sp-key">SL-CMJ Right</span><span class="sp-val va">17.9 cm</span></div>
+            <div class="sp-row"><span class="sp-key">RSI</span><span class="sp-val va">0.91</span></div>
+          </div>
+        </div>
+        <div class="side-panel">
+          <div class="sp-head">Strength (Nm/kg)</div>
+          <div class="sp-body">
+            <div class="sp-row"><span class="sp-key">Quad L (60°/s)</span><span class="sp-val vg">2.84</span></div>
+            <div class="sp-row"><span class="sp-key">Quad R (60°/s)</span><span class="sp-val vr">2.10</span></div>
+            <div class="sp-row"><span class="sp-key">Ham L (60°/s)</span><span class="sp-val vg">1.92</span></div>
+            <div class="sp-row"><span class="sp-key">Ham R (60°/s)</span><span class="sp-val va">1.67</span></div>
+            <div class="sp-row"><span class="sp-key">H:Q Ratio R</span><span class="sp-val vg">0.79</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <canvas id="caseCanvas"></canvas>
+  <div class="wrap case-inner">
+    <div class="sec-tag">Case Studies</div>
+    <h2 class="sec-h2">From Deficit<br><em>To Clearance</em></h2>
+    <p style="color:var(--gray);font-weight:300;margin-top:1rem;max-width:480px;font-size:0.95rem">Real testing data. Real decisions. This is what a criteria-based RTP process looks like end to end.</p>
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="cc-header">
+          <div>
+            <div class="cc-title">ACL Reconstruction — Football</div>
+            <div class="cc-sub">Male · 22yrs · 9 months post-op · RTP evaluation</div>
+          </div>
+          <span class="status-badge sb-green">Cleared</span>
+        </div>
+        <div class="cc-body">
+          <div class="cc-phase-label">Initial Assessment (Week 0)</div>
+          <div class="data-grid">
+            <div class="dg-cell dg-before"><label>SL-CMJ LSI</label><span>71%</span></div>
+            <div class="dg-cell dg-before"><label>Quad Strength LSI</label><span>68%</span></div>
+            <div class="dg-cell dg-before"><label>TROM Deficit</label><span>18°</span></div>
+            <div class="dg-cell dg-before"><label>RSI Asymmetry</label><span>22%</span></div>
+          </div>
+          <div class="cc-phase-label">Final Assessment (Week 10)</div>
+          <div class="data-grid">
+            <div class="dg-cell dg-after"><label>SL-CMJ LSI</label><span>93%</span></div>
+            <div class="dg-cell dg-after"><label>Quad Strength LSI</label><span>91%</span></div>
+            <div class="dg-cell dg-after"><label>TROM Deficit</label><span>6°</span></div>
+            <div class="dg-cell dg-after"><label>RSI Asymmetry</label><span>7%</span></div>
+          </div>
+          <div class="cc-decision">
+            <h5>RTP Decision</h5>
+            <p>All criteria met across ROM, strength, and power domains. Athlete cleared for full team training with 4-week monitoring protocol. Full data trail provided to coaching staff.</p>
+          </div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="cc-header">
+          <div>
+            <div class="cc-title">Hamstring Grade II — Sprinter</div>
+            <div class="cc-sub">Female · 19yrs · 6 weeks post-injury · Club referred</div>
+          </div>
+          <span class="status-badge sb-amber">In Progress</span>
+        </div>
+        <div class="cc-body">
+          <div class="cc-phase-label">Week 3 Assessment Data</div>
+          <div class="data-grid">
+            <div class="dg-cell dg-before"><label>NHE LSI</label><span>82%</span></div>
+            <div class="dg-cell dg-before"><label>Hip Ext. LSI</label><span>79%</span></div>
+            <div class="dg-cell" style="background:#131319"><label>SL-CMJ LSI</label><span style="font-family:var(--f1);font-size:1.6rem;font-weight:900;color:#f0a500">88%</span></div>
+            <div class="dg-cell dg-after"><label>ROM Deficit</label><span>4°</span></div>
+          </div>
+          <div class="cc-phase-label">Current Status</div>
+          <div style="background:#131319;padding:1rem;border-radius:3px;margin-bottom:1.5rem">
+            <p style="font-size:0.83rem;color:var(--gray);line-height:1.6;font-weight:300">Nordic hamstring eccentric strength is the primary deficit. NHE LSI tracking toward threshold. Power metrics near clearance. ROM is not a barrier. Expected clearance in 3–4 weeks at current trajectory.</p>
+          </div>
+          <div class="cc-decision" style="background:rgba(240,165,0,0.04);border-color:rgba(240,165,0,0.2)">
+            <h5 style="color:#f0a500">Pending Criteria</h5>
+            <p>NHE strength must reach ≥90% LSI (currently 82%). Hip extension power requires 11% gain. ROM cleared. No time-based pressure — training continues until data meets threshold.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results" style="background:#08080b">
+  <div class="wrap">
+    <div class="sec-tag">Impact</div>
+    <h2 class="sec-h2">The Numbers<br><em>Behind the Work</em></h2>
+    <div class="results-grid">
+      <div class="rblock"><div class="rnum">100+</div><div class="rlabel">Athletes assessed across football, basketball, athletics &amp; combat sports</div></div>
+      <div class="rblock"><div class="rnum">80+</div><div class="rlabel">Criteria-based RTP decisions supported with full data documentation</div></div>
+      <div class="rblock"><div class="rnum">4</div><div class="rlabel">Clubs collaborated with through coach and medical staff integration</div></div>
+      <div class="rblock"><div class="rnum">0</div><div class="rlabel">RTP clearances issued without all criteria thresholds being met</div></div>
+    </div>
+    <div class="results-quote">
+      <blockquote>"This is not just testing. This is someone who makes real <em>return-to-play decisions</em> based on data."</blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <canvas id="ctaCanvas"></canvas>
+  <div class="cta-inner">
+    <div class="cta-split">
+      <div class="cta-left">
+        <div class="sec-tag">Schedule a Call</div>
+        <div class="cta-h">Think You're Ready?<br><em>This Is the Gate</em><br>to Return to Sport.</div>
+        <p class="cta-sub">Book a session to run the full RTP evaluation. We'll assess all domains, identify deficits, and give you a data-backed clearance decision — or a clear roadmap to get there.</p>
+        <div class="reach-out">
+          <div class="reach-h">Reach Out Directly</div>
+          <div class="reach-sub">DM "RTP" to start your assessment</div>
+          <div class="reach-links">
+            <a href="https://wa.me/201017709182?text=RTP" target="_blank" class="reach-link">
+              <div class="reach-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2l3.168-.792A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm5.849 14.318c-.243.684-1.434 1.256-1.971 1.342-.513.082-.513.394-3.299-.687-3.384-1.312-5.563-4.745-5.731-4.963-.164-.218-1.339-1.784-1.339-3.403 0-1.62.847-2.415 1.148-2.744.3-.33.657-.412.876-.412.218 0 .438.003.628.012.202.009.473-.077.74.563.273.657.933 2.278.933 2.443 0 .165.055.357-.055.574-.11.218-.164.357-.328.548-.165.192-.347.428-.496.575-.164.164-.335.342-.144.67.192.328.85 1.402 1.826 2.27 1.256 1.118 2.317 1.466 2.647 1.631.328.164.52.137.712-.082.192-.218.822-.96 1.041-1.288.218-.33.438-.274.738-.164.3.11 1.904.897 2.233 1.06.328.165.547.247.629.383.082.137.082.783-.162 1.466z"/></svg>
+              </div>
+              <div class="reach-label">
+                <strong>WhatsApp</strong>
+                <span>+20 101 770 9182</span>
+              </div>
+            </a>
+            <a href="https://www.linkedin.com/in/youssef-hisham-a5466b322/" target="_blank" class="reach-link">
+              <div class="reach-icon">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zM9 17H6.477v-7H9v7zM7.694 8.717c-.771 0-1.286-.514-1.286-1.2s.514-1.2 1.371-1.2c.771 0 1.286.514 1.286 1.2s-.514 1.2-1.371 1.2zM18 17h-2.442v-3.826c0-1.058-.651-1.302-.895-1.302s-1.058.163-1.058 1.302V17h-2.523v-7h2.523v.977C13.93 10.407 14.581 10 15.802 10c1.302 0 2.198.977 2.198 3.174V17z"/></svg>
+              </div>
+              <div class="reach-label">
+                <strong>LinkedIn</strong>
+                <span>Connect professionally</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="cta-right">
+        <div class="calendly-embed">
+          <iframe src="https://calendly.com/youssef-esmail169?hide_gdpr_banner=1&background_color=0e0e14&text_color=ffffff&primary_color=e8ff00" width="100%" height="100%" frameborder="0"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-inner">
+    <div class="ft-logo">RTP<span>.</span>Performance</div>
+    <div class="ft-copy">© 2025 · Return-to-Play Consulting · All rights reserved</div>
+  </div>
+</footer>
+
+<script>
+function initHeroCanvas(){
+  const c=document.getElementById('heroCanvas');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  let W,H,particles=[];
+  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+  resize();
+  window.addEventListener('resize',resize);
+
+  const COUNT=90;
+  for(let i=0;i<COUNT;i++){
+    particles.push({
+      x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,
+      r:Math.random()*1.5+0.3,
+      alpha:Math.random()*0.6+0.1,
+      type:Math.random()<0.15?'cross':'dot'
+    });
+  }
+
+  let mouse={x:-999,y:-999};
+  c.addEventListener('mousemove',e=>{
+    const rect=c.getBoundingClientRect();
+    mouse.x=e.clientX-rect.left;
+    mouse.y=e.clientY-rect.top;
+  });
+
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    frame++;
+
+    particles.forEach((p,i)=>{
+      const dx=mouse.x-p.x,dy=mouse.y-p.y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<120){
+        p.vx-=dx/dist*0.03;
+        p.vy-=dy/dist*0.03;
+      }
+      p.x+=p.vx;p.y+=p.vy;
+      p.vx*=0.99;p.vy*=0.99;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+
+      if(p.type==='cross'){
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(frame*0.005+i);
+        ctx.strokeStyle=`rgba(232,255,0,${p.alpha*0.8})`;
+        ctx.lineWidth=0.8;
+        ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(4,0);
+        ctx.moveTo(0,-4);ctx.lineTo(0,4);
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(232,255,0,${p.alpha})`;
+        ctx.fill();
+      }
+
+      for(let j=i+1;j<particles.length;j++){
+        const q=particles[j];
+        const dx2=p.x-q.x,dy2=p.y-q.y;
+        const d2=Math.sqrt(dx2*dx2+dy2*dy2);
+        if(d2<100){
+          ctx.beginPath();
+          ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle=`rgba(232,255,0,${(1-d2/100)*0.12})`;
+          ctx.lineWidth=0.5;
+          ctx.stroke();
+        }
+      }
+    });
+
+    const grad=ctx.createLinearGradient(0,H*0.3,W,H*0.7);
+    grad.addColorStop(0,'rgba(232,255,0,0.0)');
+    grad.addColorStop(0.5,'rgba(232,255,0,0.02)');
+    grad.addColorStop(1,'rgba(232,255,0,0.0)');
+    ctx.fillStyle=grad;
+    ctx.fillRect(0,0,W,H);
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function initCaseCanvas(){
+  const c=document.getElementById('caseCanvas');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  let W,H;
+  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+  resize();
+  window.addEventListener('resize',resize);
+  let scanY=0;
+  let dataPoints=[];
+  for(let i=0;i<40;i++){
+    dataPoints.push({x:Math.random()*1,y:Math.random()*1,pulse:Math.random()*Math.PI*2});
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    scanY=(scanY+0.4)%H;
+
+    ctx.strokeStyle='rgba(255,255,255,0.04)';
+    ctx.lineWidth=0.5;
+    for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+    ctx.strokeStyle='rgba(255,255,255,0.5)';
+    ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(0,scanY);ctx.lineTo(W,scanY);ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,0.03)';
+    ctx.fillRect(0,scanY-30,W,30);
+
+    dataPoints.forEach(p=>{
+      p.pulse+=0.03;
+      const px=p.x*W,py=p.y*H;
+      const r=(Math.sin(p.pulse)*3+5);
+      ctx.beginPath();ctx.arc(px,py,r,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(255,255,255,${0.3+Math.sin(p.pulse)*0.2})`;
+      ctx.lineWidth=0.8;ctx.stroke();
+      ctx.beginPath();ctx.arc(px,py,1.5,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,255,255,0.6)';ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function initCTACanvas(){
+  const c=document.getElementById('ctaCanvas');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  let W,H;
+  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+  resize();
+  window.addEventListener('resize',resize);
+  let t=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    t+=0.008;
+    for(let i=0;i<5;i++){
+      const cx=W/2+Math.sin(t+i*1.2)*W*0.25;
+      const cy=H/2+Math.cos(t*0.7+i*0.9)*H*0.25;
+      const r=80+i*30;
+      ctx.beginPath();
+      ctx.arc(cx,cy,r,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(232,255,0,${0.04-i*0.006})`;
+      ctx.lineWidth=1;ctx.stroke();
+    }
+    const bg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,W*0.6);
+    bg.addColorStop(0,'rgba(232,255,0,0.04)');
+    bg.addColorStop(1,'rgba(6,6,8,0)');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+window.addEventListener('load',()=>{
+  initHeroCanvas();
+  initCaseCanvas();
+  initCTACanvas();
+  
+  const videos=document.querySelectorAll('.video-bg video');
+  videos.forEach(v=>{
+    v.playbackRate=0.8;
+    v.play().catch(()=>{});
+  });
+});
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.08});
+document.querySelectorAll('.sec-h2,.about-layout,.svc-grid,.sys-domains,.dash-layout,.case-grid,.results-grid').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(30px)';
+  el.style.transition='opacity 0.8s ease, transform 0.8s ease';
+  observer.observe(el);
+});
+</script>
